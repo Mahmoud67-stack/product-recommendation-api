@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools==75.6.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "product-recommendation-api"
+version = "1.0.0"
+description = "Deterministic retail recommendation API"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi==0.115.6",
+    "uvicorn==0.34.0",
+    "pandas==2.2.3",
+    "openpyxl==3.1.5",
+    "scikit-learn==1.5.2",
+]
+
+[project.scripts]
+recommend = "recommendation.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["recommendation*"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.mypy]
+python_version = "3.12"
+check_untyped_defs = true
+ignore_missing_imports = true
